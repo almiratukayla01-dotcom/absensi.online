@@ -12,7 +12,7 @@
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #f0f4f8;
+            background-color: #e0f2fe; /* Warna biru pastel */
         }
         .tab-active {
             border-bottom-color: #3b82f6;
@@ -90,11 +90,12 @@
                         </div>
                         <div class="bg-gray-50 p-4 rounded-lg border">
                             <h3 class="font-semibold text-gray-800 mb-2">Ringkasan Hari Ini</h3>
-                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+                            <div class="grid grid-cols-3 sm:grid-cols-5 gap-2 text-center">
                                 <div class="p-2 rounded"><p class="font-bold text-xl text-green-600" id="hadir-count">0</p><p class="text-xs text-gray-600">Hadir</p></div>
                                 <div class="p-2 rounded"><p class="font-bold text-xl text-blue-600" id="izin-count">0</p><p class="text-xs text-gray-600">Izin</p></div>
                                 <div class="p-2 rounded"><p class="font-bold text-xl text-yellow-600" id="sakit-count">0</p><p class="text-xs text-gray-600">Sakit</p></div>
                                 <div class="p-2 rounded"><p class="font-bold text-xl text-red-600" id="alfa-count">0</p><p class="text-xs text-gray-600">Alfa</p></div>
+                                <div class="p-2 rounded"><p class="font-bold text-xl text-orange-500" id="pulang-count">0</p><p class="text-xs text-gray-600">Pulang</p></div>
                             </div>
                         </div>
                     </div>
@@ -305,6 +306,7 @@
                 if (data.status === 'Izin') borderColor = 'border-blue-500';
                 if (data.status === 'Sakit') borderColor = 'border-yellow-500';
                 if (data.status === 'Alfa') borderColor = 'border-red-500';
+                if (data.status === 'Pulang') borderColor = 'border-orange-500';
                 
                 const timestamp = data.timestamp ? new Date(data.timestamp.seconds * 1000).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : '';
 
@@ -314,8 +316,8 @@
                     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
                         <p class="font-semibold text-gray-800 text-lg mb-3 sm:mb-0">${student.name}</p>
                         <div class="flex items-center space-x-2 flex-wrap gap-2">
-                            ${['Hadir', 'Izin', 'Sakit', 'Alfa'].map(s => {
-                                const colors = { Hadir: 'green', Izin: 'blue', Sakit: 'yellow', Alfa: 'red' };
+                            ${['Hadir', 'Izin', 'Sakit', 'Alfa', 'Pulang'].map(s => {
+                                const colors = { Hadir: 'green', Izin: 'blue', Sakit: 'yellow', Alfa: 'red', Pulang: 'orange' };
                                 return `<button data-id="${student.id}" data-status="${s}" class="btn-status ${data.status === s ? `bg-${colors[s]}-500 text-white` : 'bg-gray-200 text-gray-700'} hover:bg-${colors[s]}-200 px-3 py-1 rounded-full text-sm font-medium transition">${s}</button>`;
                             }).join('')}
                         </div>
@@ -363,7 +365,7 @@
         };
         
         const updateSummary = () => {
-            let counts = { Hadir: 0, Izin: 0, Sakit: 0, Alfa: 0 };
+            let counts = { Hadir: 0, Izin: 0, Sakit: 0, Alfa: 0, Pulang: 0 };
             Object.values(attendanceData).forEach(data => {
                 if(data.status && counts.hasOwnProperty(data.status)) counts[data.status]++;
             });
@@ -371,6 +373,7 @@
             document.getElementById('izin-count').textContent = counts.Izin;
             document.getElementById('sakit-count').textContent = counts.Sakit;
             document.getElementById('alfa-count').textContent = counts.Alfa;
+            document.getElementById('pulang-count').textContent = counts.Pulang;
         };
 
         // --- FUNGSI EVENT HANDLER & CRUD ---
